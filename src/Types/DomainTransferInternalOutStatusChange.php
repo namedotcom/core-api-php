@@ -3,6 +3,7 @@
 namespace Namecom\Types;
 
 use Namecom\Core\Json\JsonSerializableType;
+use Namecom\Traits\WebhookBasePayload;
 use Namecom\Core\Json\JsonProperty;
 use DateTime;
 use Namecom\Core\Types\Date;
@@ -12,6 +13,8 @@ use Namecom\Core\Types\Date;
  */
 class DomainTransferInternalOutStatusChange extends JsonSerializableType
 {
+    use WebhookBasePayload;
+
     /**
      * @var value-of<DomainTransferInternalOutStatusChangeEventName> $eventName The name of the subscription event.
      */
@@ -56,6 +59,7 @@ class DomainTransferInternalOutStatusChange extends JsonSerializableType
 
     /**
      * @param array{
+     *   eventId: string,
      *   eventName: value-of<DomainTransferInternalOutStatusChangeEventName>,
      *   sourceAccountId: int,
      *   destinationAccountId: int,
@@ -68,6 +72,7 @@ class DomainTransferInternalOutStatusChange extends JsonSerializableType
     public function __construct(
         array $values,
     ) {
+        $this->eventId = $values['eventId'];
         $this->eventName = $values['eventName'];
         $this->transferId = $values['transferId'] ?? null;
         $this->sourceAccountId = $values['sourceAccountId'];

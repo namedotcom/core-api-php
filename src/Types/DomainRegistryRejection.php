@@ -3,6 +3,7 @@
 namespace Namecom\Types;
 
 use Namecom\Core\Json\JsonSerializableType;
+use Namecom\Traits\WebhookBasePayload;
 use Namecom\Core\Json\JsonProperty;
 use DateTime;
 use Namecom\Core\Types\Date;
@@ -12,6 +13,8 @@ use Namecom\Core\Types\Date;
  */
 class DomainRegistryRejection extends JsonSerializableType
 {
+    use WebhookBasePayload;
+
     /**
      * @var value-of<DomainRegistryRejectionEventName> $eventName The name of the subscription event.
      */
@@ -50,6 +53,7 @@ class DomainRegistryRejection extends JsonSerializableType
 
     /**
      * @param array{
+     *   eventId: string,
      *   eventName: value-of<DomainRegistryRejectionEventName>,
      *   domainName: string,
      *   orderId: int,
@@ -61,6 +65,7 @@ class DomainRegistryRejection extends JsonSerializableType
     public function __construct(
         array $values,
     ) {
+        $this->eventId = $values['eventId'];
         $this->eventName = $values['eventName'];
         $this->domainName = $values['domainName'];
         $this->orderId = $values['orderId'];

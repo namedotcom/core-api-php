@@ -3,11 +3,14 @@
 namespace Namecom\Types;
 
 use Namecom\Core\Json\JsonSerializableType;
+use Namecom\Traits\WebhookBasePayload;
 use Namecom\Core\Json\JsonProperty;
 use Namecom\Core\Types\ArrayType;
 
 class DomainLockStatusChange extends JsonSerializableType
 {
+    use WebhookBasePayload;
+
     /**
      * @var value-of<DomainLockStatusChangeEventName> $eventName
      */
@@ -40,6 +43,7 @@ class DomainLockStatusChange extends JsonSerializableType
 
     /**
      * @param array{
+     *   eventId: string,
      *   eventName: value-of<DomainLockStatusChangeEventName>,
      *   domainName: string,
      *   action: value-of<DomainLockStatusChangeAction>,
@@ -50,6 +54,7 @@ class DomainLockStatusChange extends JsonSerializableType
     public function __construct(
         array $values,
     ) {
+        $this->eventId = $values['eventId'];
         $this->eventName = $values['eventName'];
         $this->domainName = $values['domainName'];
         $this->action = $values['action'];

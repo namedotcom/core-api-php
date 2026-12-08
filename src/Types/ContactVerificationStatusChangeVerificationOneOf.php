@@ -4,7 +4,7 @@ namespace Namecom\Types;
 
 use Namecom\Core\Json\JsonSerializableType;
 
-class ContactVerificationStatusChangeVerificationVerified extends JsonSerializableType
+class ContactVerificationStatusChangeVerificationOneOf extends JsonSerializableType
 {
     /**
      * @param array{

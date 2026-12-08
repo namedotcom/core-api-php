@@ -3,10 +3,13 @@
 namespace Namecom\Types;
 
 use Namecom\Core\Json\JsonSerializableType;
+use Namecom\Traits\WebhookBasePayload;
 use Namecom\Core\Json\JsonProperty;
 
 class AccountCreditBalanceChange extends JsonSerializableType
 {
+    use WebhookBasePayload;
+
     /**
      * @var ?value-of<AccountCreditBalanceChangeEventName> $eventName The name of the subscription event
      */
@@ -27,14 +30,16 @@ class AccountCreditBalanceChange extends JsonSerializableType
 
     /**
      * @param array{
+     *   eventId: string,
      *   eventName?: ?value-of<AccountCreditBalanceChangeEventName>,
      *   accountId?: ?int,
      *   balance?: ?float,
      * } $values
      */
     public function __construct(
-        array $values = [],
+        array $values,
     ) {
+        $this->eventId = $values['eventId'];
         $this->eventName = $values['eventName'] ?? null;
         $this->accountId = $values['accountId'] ?? null;
         $this->balance = $values['balance'] ?? null;

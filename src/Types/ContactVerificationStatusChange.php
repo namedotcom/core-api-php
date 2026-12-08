@@ -3,11 +3,14 @@
 namespace Namecom\Types;
 
 use Namecom\Core\Json\JsonSerializableType;
+use Namecom\Traits\WebhookBasePayload;
 use Namecom\Core\Json\JsonProperty;
 use Namecom\Core\Types\ArrayType;
 
 class ContactVerificationStatusChange extends JsonSerializableType
 {
+    use WebhookBasePayload;
+
     /**
      * @var value-of<ContactVerificationStatusChangeEventName> $eventName
      */
@@ -34,6 +37,7 @@ class ContactVerificationStatusChange extends JsonSerializableType
 
     /**
      * @param array{
+     *   eventId: string,
      *   eventName: value-of<ContactVerificationStatusChangeEventName>,
      *   domains: array<string>,
      *   verificationId: int,
@@ -43,6 +47,7 @@ class ContactVerificationStatusChange extends JsonSerializableType
     public function __construct(
         array $values,
     ) {
+        $this->eventId = $values['eventId'];
         $this->eventName = $values['eventName'];
         $this->domains = $values['domains'];
         $this->verificationId = $values['verificationId'];

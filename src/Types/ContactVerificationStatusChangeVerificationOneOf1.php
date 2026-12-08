@@ -7,7 +7,7 @@ use DateTime;
 use Namecom\Core\Json\JsonProperty;
 use Namecom\Core\Types\Date;
 
-class ContactVerificationStatusChangeVerificationUnverified extends JsonSerializableType
+class ContactVerificationStatusChangeVerificationOneOf1 extends JsonSerializableType
 {
     /**
      * @var DateTime $verifyBy The date when the contact should be verified by.

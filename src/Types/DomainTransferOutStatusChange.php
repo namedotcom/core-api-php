@@ -3,6 +3,7 @@
 namespace Namecom\Types;
 
 use Namecom\Core\Json\JsonSerializableType;
+use Namecom\Traits\WebhookBasePayload;
 use Namecom\Core\Json\JsonProperty;
 
 /**
@@ -10,6 +11,8 @@ use Namecom\Core\Json\JsonProperty;
  */
 class DomainTransferOutStatusChange extends JsonSerializableType
 {
+    use WebhookBasePayload;
+
     /**
      * @var value-of<DomainTransferOutStatusChangeEventName> $eventName The name of the subscription event.
      */
@@ -36,6 +39,7 @@ class DomainTransferOutStatusChange extends JsonSerializableType
 
     /**
      * @param array{
+     *   eventId: string,
      *   eventName: value-of<DomainTransferOutStatusChangeEventName>,
      *   domainName: string,
      *   status: value-of<DomainTransferOutStatusChangeStatus>,
@@ -45,6 +49,7 @@ class DomainTransferOutStatusChange extends JsonSerializableType
     public function __construct(
         array $values,
     ) {
+        $this->eventId = $values['eventId'];
         $this->eventName = $values['eventName'];
         $this->domainName = $values['domainName'];
         $this->status = $values['status'];

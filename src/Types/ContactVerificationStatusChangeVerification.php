@@ -18,8 +18,8 @@ class ContactVerificationStatusChangeVerification extends JsonSerializableType
 
     /**
      * @var (
-     *    ContactVerificationStatusChangeVerificationVerified
-     *   |ContactVerificationStatusChangeVerificationUnverified
+     *    ContactVerificationStatusChangeVerificationOneOf
+     *   |ContactVerificationStatusChangeVerificationOneOf1
      *   |mixed
      * ) $value
      */
@@ -33,8 +33,8 @@ class ContactVerificationStatusChangeVerification extends JsonSerializableType
      *   |'_unknown'
      * ),
      *   value: (
-     *    ContactVerificationStatusChangeVerificationVerified
-     *   |ContactVerificationStatusChangeVerificationUnverified
+     *    ContactVerificationStatusChangeVerificationOneOf
+     *   |ContactVerificationStatusChangeVerificationOneOf1
      *   |mixed
      * ),
      * } $values
@@ -47,10 +47,10 @@ class ContactVerificationStatusChangeVerification extends JsonSerializableType
     }
 
     /**
-     * @param ContactVerificationStatusChangeVerificationVerified $verified
+     * @param ContactVerificationStatusChangeVerificationOneOf $verified
      * @return ContactVerificationStatusChangeVerification
      */
-    public static function verified(ContactVerificationStatusChangeVerificationVerified $verified): ContactVerificationStatusChangeVerification
+    public static function verified(ContactVerificationStatusChangeVerificationOneOf $verified): ContactVerificationStatusChangeVerification
     {
         return new ContactVerificationStatusChangeVerification([
             'status' => 'verified',
@@ -59,10 +59,10 @@ class ContactVerificationStatusChangeVerification extends JsonSerializableType
     }
 
     /**
-     * @param ContactVerificationStatusChangeVerificationUnverified $unverified
+     * @param ContactVerificationStatusChangeVerificationOneOf1 $unverified
      * @return ContactVerificationStatusChangeVerification
      */
-    public static function unverified(ContactVerificationStatusChangeVerificationUnverified $unverified): ContactVerificationStatusChangeVerification
+    public static function unverified(ContactVerificationStatusChangeVerificationOneOf1 $unverified): ContactVerificationStatusChangeVerification
     {
         return new ContactVerificationStatusChangeVerification([
             'status' => 'unverified',
@@ -75,15 +75,15 @@ class ContactVerificationStatusChangeVerification extends JsonSerializableType
      */
     public function isVerified(): bool
     {
-        return $this->value instanceof ContactVerificationStatusChangeVerificationVerified && $this->status === 'verified';
+        return $this->value instanceof ContactVerificationStatusChangeVerificationOneOf && $this->status === 'verified';
     }
 
     /**
-     * @return ContactVerificationStatusChangeVerificationVerified
+     * @return ContactVerificationStatusChangeVerificationOneOf
      */
-    public function asVerified(): ContactVerificationStatusChangeVerificationVerified
+    public function asVerified(): ContactVerificationStatusChangeVerificationOneOf
     {
-        if (!($this->value instanceof ContactVerificationStatusChangeVerificationVerified && $this->status === 'verified')) {
+        if (!($this->value instanceof ContactVerificationStatusChangeVerificationOneOf && $this->status === 'verified')) {
             throw new Exception(
                 "Expected verified; got " . $this->status . " with value of type " . get_debug_type($this->value),
             );
@@ -97,15 +97,15 @@ class ContactVerificationStatusChangeVerification extends JsonSerializableType
      */
     public function isUnverified(): bool
     {
-        return $this->value instanceof ContactVerificationStatusChangeVerificationUnverified && $this->status === 'unverified';
+        return $this->value instanceof ContactVerificationStatusChangeVerificationOneOf1 && $this->status === 'unverified';
     }
 
     /**
-     * @return ContactVerificationStatusChangeVerificationUnverified
+     * @return ContactVerificationStatusChangeVerificationOneOf1
      */
-    public function asUnverified(): ContactVerificationStatusChangeVerificationUnverified
+    public function asUnverified(): ContactVerificationStatusChangeVerificationOneOf1
     {
-        if (!($this->value instanceof ContactVerificationStatusChangeVerificationUnverified && $this->status === 'unverified')) {
+        if (!($this->value instanceof ContactVerificationStatusChangeVerificationOneOf1 && $this->status === 'unverified')) {
             throw new Exception(
                 "Expected unverified; got " . $this->status . " with value of type " . get_debug_type($this->value),
             );
@@ -179,10 +179,10 @@ class ContactVerificationStatusChangeVerification extends JsonSerializableType
         $args['status'] = $status;
         switch ($status) {
             case 'verified':
-                $args['value'] = ContactVerificationStatusChangeVerificationVerified::jsonDeserialize($data);
+                $args['value'] = ContactVerificationStatusChangeVerificationOneOf::jsonDeserialize($data);
                 break;
             case 'unverified':
-                $args['value'] = ContactVerificationStatusChangeVerificationUnverified::jsonDeserialize($data);
+                $args['value'] = ContactVerificationStatusChangeVerificationOneOf1::jsonDeserialize($data);
                 break;
             case '_unknown':
             default:

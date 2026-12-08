@@ -3,6 +3,7 @@
 namespace Namecom\Types;
 
 use Namecom\Core\Json\JsonSerializableType;
+use Namecom\Traits\WebhookBasePayload;
 use Namecom\Core\Json\JsonProperty;
 use DateTime;
 use Namecom\Core\Types\Date;
@@ -12,6 +13,8 @@ use Namecom\Core\Types\Date;
  */
 class DomainExpiration extends JsonSerializableType
 {
+    use WebhookBasePayload;
+
     /**
      * @var value-of<DomainExpirationEventName> $eventName The name of the subscription event.
      */
@@ -32,6 +35,7 @@ class DomainExpiration extends JsonSerializableType
 
     /**
      * @param array{
+     *   eventId: string,
      *   eventName: value-of<DomainExpirationEventName>,
      *   domainName: string,
      *   expirationDate: DateTime,
@@ -40,6 +44,7 @@ class DomainExpiration extends JsonSerializableType
     public function __construct(
         array $values,
     ) {
+        $this->eventId = $values['eventId'];
         $this->eventName = $values['eventName'];
         $this->domainName = $values['domainName'];
         $this->expirationDate = $values['expirationDate'];
